@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16
+    container_name: salestracker-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-salestracker}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-salestracker}
+      POSTGRES_DB: ${POSTGRES_DB:-salestracker}
+    ports:
+      - "${POSTGRES_PORT:-55432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-salestracker} -d ${POSTGRES_DB:-salestracker}"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - salestracker_pgdata:/var/lib/postgresql/data
+
+volumes:
+  salestracker_pgdata:
